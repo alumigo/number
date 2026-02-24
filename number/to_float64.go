@@ -1,0 +1,38 @@
+package number
+
+import (
+	errors2 "github.com/aeralia/errors/errors"
+)
+
+func ToFloat64(from any) (float64, error) {
+
+	switch value := from.(type) {
+	case int:
+		return float64(value), nil
+	case int8:
+		return float64(value), nil
+	case int16:
+		return float64(value), nil
+	case int32:
+		return float64(value), nil
+	case int64:
+		return float64(value), nil
+	case uint:
+		return float64(value), nil
+	case uint8:
+		return float64(value), nil
+	case uint16:
+		return float64(value), nil
+	case uint32:
+		return float64(value), nil
+	case uint64:
+		return float64(value), nil
+	case float32:
+		return float64(value), nil
+	case float64:
+		return value, nil
+	default:
+		return 0, errors2.NewTypeFromValue(float64(0), from, nil)
+	}
+
+}

@@ -1,0 +1,184 @@
+package number
+
+import (
+	"math"
+	"testing"
+
+	"github.com/stretchr/testify/assert"
+)
+
+func TestToInt32(t *testing.T) {
+
+	testCases := []struct {
+		name        string
+		resultFn    func() (int32, error)
+		expectValue int32
+		expectError error
+	}{
+		// int types
+		{
+			name: "from int",
+			resultFn: func() (int32, error) {
+				return ToInt32(100000, false)
+			},
+			expectValue: 100000,
+			expectError: nil,
+		},
+		{
+			name: "from int8",
+			resultFn: func() (int32, error) {
+				return ToInt32(int8(42), false)
+			},
+			expectValue: 42,
+			expectError: nil,
+		},
+		{
+			name: "from int16",
+			resultFn: func() (int32, error) {
+				return ToInt32(int16(1000), false)
+			},
+			expectValue: 1000,
+			expectError: nil,
+		},
+		{
+			name: "from int32",
+			resultFn: func() (int32, error) {
+				return ToInt32(int32(100000), false)
+			},
+			expectValue: 100000,
+			expectError: nil,
+		},
+		{
+			name: "from int64",
+			resultFn: func() (int32, error) {
+				return ToInt32(int64(100000), false)
+			},
+			expectValue: 100000,
+			expectError: nil,
+		},
+
+		// uint types
+		{
+			name: "from uint",
+			resultFn: func() (int32, error) {
+				return ToInt32(uint(100000), false)
+			},
+			expectValue: 100000,
+			expectError: nil,
+		},
+		{
+			name: "from uint8",
+			resultFn: func() (int32, error) {
+				return ToInt32(uint8(255), false)
+			},
+			expectValue: 255,
+			expectError: nil,
+		},
+		{
+			name: "from uint16",
+			resultFn: func() (int32, error) {
+				return ToInt32(uint16(65535), false)
+			},
+			expectValue: 65535,
+			expectError: nil,
+		},
+		{
+			name: "from uint32",
+			resultFn: func() (int32, error) {
+				return ToInt32(uint32(100000), false)
+			},
+			expectValue: 100000,
+			expectError: nil,
+		},
+		{
+			name: "from uint64",
+			resultFn: func() (int32, error) {
+				return ToInt32(uint64(100000), false)
+			},
+			expectValue: 100000,
+			expectError: nil,
+		},
+
+		// float types
+		{
+			name: "from float32",
+			resultFn: func() (int32, error) {
+				return ToInt32(float32(100000.0), false)
+			},
+			expectValue: 100000,
+			expectError: nil,
+		},
+		{
+			name: "from float64",
+			resultFn: func() (int32, error) {
+				return ToInt32(float64(100000.0), false)
+			},
+			expectValue: 100000,
+			expectError: nil,
+		},
+		{
+			name: "from float32 with forceFloat",
+			resultFn: func() (int32, error) {
+				return ToInt32(float32(100000.7), true)
+			},
+			expectValue: 100000,
+			expectError: nil,
+		},
+
+		// negative values
+		{
+			name: "from negative int",
+			resultFn: func() (int32, error) {
+				return ToInt32(-100000, false)
+			},
+			expectValue: -100000,
+			expectError: nil,
+		},
+		{
+			name: "from negative int32",
+			resultFn: func() (int32, error) {
+				return ToInt32(int32(-100000), false)
+			},
+			expectValue: -100000,
+			expectError: nil,
+		},
+
+		// zero values
+		{
+			name: "from zero int",
+			resultFn: func() (int32, error) {
+				return ToInt32(0, false)
+			},
+			expectValue: 0,
+			expectError: nil,
+		},
+
+		// max/min values
+		{
+			name: "from int32 max",
+			resultFn: func() (int32, error) {
+				return ToInt32(int32(math.MaxInt32), false)
+			},
+			expectValue: math.MaxInt32,
+			expectError: nil,
+		},
+		{
+			name: "from int32 min",
+			resultFn: func() (int32, error) {
+				return ToInt32(int32(math.MinInt32), false)
+			},
+			expectValue: math.MinInt32,
+			expectError: nil,
+		},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.name, func(t *testing.T) {
+
+			result, err := tc.resultFn()
+			assert.Equal(t, tc.expectError, err)
+			assert.Equal(t, tc.expectValue, result)
+
+		})
+	}
+}
