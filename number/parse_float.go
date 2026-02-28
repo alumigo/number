@@ -6,6 +6,6 @@ package number
 //
 //func ParseFloat[Type Float](numeric string) (target Type, _ error) {
 //
-//	result, err := ParseKind(numeric, reflect.TypeOf(target).Kind())
+//	result, err := ParseKind(numeric, reflect.TypeOf(target).ComposeTypeKind())
 //	return result.(Type), err
 //}

@@ -7,7 +7,7 @@ package number
 //	"strconv"
 //)
 //
-//func ParseKind(numeric string, kind reflect.Kind) (any, error) {
+//func ParseKind(numeric string, kind reflect.ComposeTypeKind) (any, error) {
 //
 //	switch kind {
 //
