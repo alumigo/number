@@ -10,7 +10,7 @@ func ToUint16FromFloat[From Float](value From, forceFloat bool) (uint16, error) 
 
 	// Check if float is negative
 	if value < 0 {
-		return 0, errors.NewOverflow(uint16(0), value)
+		return 0, errors.NewUnderflow(uint16(0), value)
 	}
 
 	// Check if float is within uint16 range

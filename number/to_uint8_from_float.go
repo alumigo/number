@@ -10,7 +10,7 @@ func ToUint8FromFloat[From Float](value From, forceFloat bool) (uint8, error) {
 
 	// Check if float is negative
 	if value < 0 {
-		return 0, errors.NewOverflow(uint8(0), value)
+		return 0, errors.NewUnderflow(uint8(0), value)
 	}
 
 	// Check if float is within uint8 range

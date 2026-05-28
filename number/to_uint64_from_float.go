@@ -10,7 +10,7 @@ func ToUint64FromFloat[From Float](value From, forceFloat bool) (uint64, error) 
 
 	// Check if float is negative
 	if value < 0 {
-		return 0, errors.NewOverflow(uint64(0), value)
+		return 0, errors.NewUnderflow(uint64(0), value)
 	}
 
 	// Check if float is within uint64 range
