@@ -1,7 +1,7 @@
 package number
 
 import (
-	errors2 "github.com/aeralia/errors/errors"
+	errors2 "github.com/alumigo/errors"
 )
 
 func ToUint64(from any, allowFractionalFloat bool) (uint64, error) {

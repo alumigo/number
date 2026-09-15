@@ -1,6 +1,6 @@
 package number
 
-import "github.com/aeralia/errors/errors"
+import "github.com/alumigo/errors"
 
 func ToNumberFactory[Num Number](allowFractionalFloat bool) func(any) (Num, error) {
 

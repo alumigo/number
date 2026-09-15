@@ -3,7 +3,7 @@ package number
 import (
 	"math"
 
-	errors2 "github.com/aeralia/errors/errors"
+	errors2 "github.com/alumigo/errors"
 )
 
 func ToInt8(from any, allowFractionalFloat bool) (int8, error) {

@@ -1,28 +1,29 @@
-module github.com/aeralia/number
+module github.com/alumigo/number
 
-go 1.24
+go 1.27
 
 replace (
-	github.com/aeralia/chi v1.0.0 => ../chi
-	github.com/aeralia/content_type v1.0.0 => ../content_type
-	github.com/aeralia/conversion v1.0.0 => ../conversion
-	github.com/aeralia/errors v1.0.0 => ../errors
-	github.com/aeralia/factory v1.0.0 => ../factory
-	github.com/aeralia/function v1.0.0 => ../function
-	github.com/aeralia/http_binder v1.0.0 => ../http_binder
-	github.com/aeralia/http_reflection v1.0.0 => ../http_reflection
-	github.com/aeralia/http_server v1.0.0 => ../http_server
-	github.com/aeralia/i18n v1.0.0 => ../i18n
-	github.com/aeralia/number v1.0.0 => ../number
-	github.com/aeralia/openapi v1.0.0 => ../openapi
-	github.com/aeralia/reflection v1.0.0 => ../reflection
-	github.com/aeralia/validator v1.0.0 => ../validator
-	github.com/aeralia/value v1.0.0 => ../value
-	github.com/aeralia/wrapper v1.0.0 => ../wrapper
+	github.com/alumigo/chi => ../chi
+	github.com/alumigo/container => ../container
+	github.com/alumigo/content_type => ../content_type
+	github.com/alumigo/conversion => ../conversion
+	github.com/alumigo/errors => ../errors
+	github.com/alumigo/factory => ../factory
+	github.com/alumigo/function => ../function
+	github.com/alumigo/http_server => ../http_server
+	github.com/alumigo/i18n => ../i18n
+	github.com/alumigo/number => ../number
+	github.com/alumigo/openapi => ../openapi
+	github.com/alumigo/reflection => ../reflection
+	github.com/alumigo/schema => ../schema
+	github.com/alumigo/types => ../types
+	github.com/alumigo/validator => ../validator
+	github.com/alumigo/value => ../value
+	github.com/alumigo/wrapper => ../wrapper
 )
 
 require (
-	github.com/aeralia/errors v1.0.0
+	github.com/alumigo/errors v0.0.0-00010101000000-000000000000
 	github.com/stretchr/testify v1.11.1
 )
 
