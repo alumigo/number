@@ -2,23 +2,21 @@ package number
 
 import (
 	"math"
-
-	"github.com/aeralia/number/errors"
 )
 
-func ToUintFromFloat[From Float](value From, forceFloat bool) (uint, error) {
+func ToUintFromFloat[From Float](value From, allowFractionalFloat bool) (uint, error) {
 
 	// Check if float is negative
 	if value < 0 {
-		return 0, errors.NewUnderflow(uint(0), value)
+		return 0, NewErrorUnderflow(uint(0), value)
 	}
 
 	// Check if float is within uint range
 	if value > math.MaxUint {
-		return 0, errors.NewOverflow(uint(0), value)
+		return 0, NewErrorOverflow(uint(0), value)
 	}
 
-	if forceFloat {
+	if allowFractionalFloat {
 		return uint(value), nil
 	}
 
@@ -26,7 +24,7 @@ func ToUintFromFloat[From Float](value From, forceFloat bool) (uint, error) {
 
 	if From(result) != value {
 
-		return 0, errors.NewFractionalFloat(result, value)
+		return 0, NewErrorFractionalFloat(result, value)
 	}
 
 	return result, nil

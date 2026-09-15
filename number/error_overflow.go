@@ -1,26 +1,26 @@
-package errors
+package number
 
 import (
 	"fmt"
 )
 
-type Overflow struct {
+type ErrorOverflow struct {
 	target any
 	given  any
 }
 
-func NewOverflow[Target number, Value number](
+func NewErrorOverflow[Target Number, Value Number](
 	value Target,
 	given Value,
 ) error {
 
-	return &Overflow{
+	return &ErrorOverflow{
 		target: value,
 		given:  given,
 	}
 }
 
-func (e *Overflow) Error() string {
+func (e *ErrorOverflow) Error() string {
 
 	return fmt.Sprintf(
 		"overflow: value %v exceeds maximum for target type %T",
@@ -29,10 +29,10 @@ func (e *Overflow) Error() string {
 	)
 }
 
-func (e *Overflow) Given() any {
+func (e *ErrorOverflow) Given() any {
 	return e.given
 }
 
-func (e *Overflow) Target() any {
+func (e *ErrorOverflow) Target() any {
 	return e.target
 }

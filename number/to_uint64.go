@@ -2,35 +2,34 @@ package number
 
 import (
 	errors2 "github.com/aeralia/errors/errors"
-	"github.com/aeralia/number/errors"
 )
 
-func ToUint64(from any, forceFloat bool) (uint64, error) {
+func ToUint64(from any, allowFractionalFloat bool) (uint64, error) {
 
 	switch value := from.(type) {
 	case int:
 		if value < 0 {
-			return 0, errors.NewOverflow(uint64(0), value)
+			return 0, NewErrorOverflow(uint64(0), value)
 		}
 		return uint64(value), nil
 	case int8:
 		if value < 0 {
-			return 0, errors.NewOverflow(uint64(0), value)
+			return 0, NewErrorOverflow(uint64(0), value)
 		}
 		return uint64(value), nil
 	case int16:
 		if value < 0 {
-			return 0, errors.NewOverflow(uint64(0), value)
+			return 0, NewErrorOverflow(uint64(0), value)
 		}
 		return uint64(value), nil
 	case int32:
 		if value < 0 {
-			return 0, errors.NewOverflow(uint64(0), value)
+			return 0, NewErrorOverflow(uint64(0), value)
 		}
 		return uint64(value), nil
 	case int64:
 		if value < 0 {
-			return 0, errors.NewOverflow(uint64(0), value)
+			return 0, NewErrorOverflow(uint64(0), value)
 		}
 		return uint64(value), nil
 	case uint:
@@ -44,9 +43,9 @@ func ToUint64(from any, forceFloat bool) (uint64, error) {
 	case uint64:
 		return value, nil
 	case float32:
-		return ToUint64FromFloat(value, forceFloat)
+		return ToUint64FromFloat(value, allowFractionalFloat)
 	case float64:
-		return ToUint64FromFloat(value, forceFloat)
+		return ToUint64FromFloat(value, allowFractionalFloat)
 	default:
 
 		return 0, errors2.NewTypeFromValue(uint64(0), from, nil)

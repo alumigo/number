@@ -434,11 +434,6 @@ func TestToFloat64(t *testing.T) {
 			assert.Equal(t, tc.expectError, err)
 			assert.Equal(t, tc.expectValue, result)
 
-			//assert.Equal(t, tc.expectError, err)
-			//if tc.expectError == nil {
-			//	assert.InDelta(t, tc.expectValue, result, 1e-6)
-			//}
-
 		})
 	}
 }

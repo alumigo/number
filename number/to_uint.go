@@ -2,35 +2,34 @@ package number
 
 import (
 	errors2 "github.com/aeralia/errors/errors"
-	"github.com/aeralia/number/errors"
 )
 
-func ToUint(from any, forceFloat bool) (uint, error) {
+func ToUint(from any, allowFractionalFloat bool) (uint, error) {
 
 	switch value := from.(type) {
 	case int:
 		if value < 0 {
-			return 0, errors.NewOverflow(uint(0), value)
+			return 0, NewErrorOverflow(uint(0), value)
 		}
 		return uint(value), nil
 	case int8:
 		if value < 0 {
-			return 0, errors.NewOverflow(uint(0), value)
+			return 0, NewErrorOverflow(uint(0), value)
 		}
 		return uint(value), nil
 	case int16:
 		if value < 0 {
-			return 0, errors.NewOverflow(uint(0), value)
+			return 0, NewErrorOverflow(uint(0), value)
 		}
 		return uint(value), nil
 	case int32:
 		if value < 0 {
-			return 0, errors.NewOverflow(uint(0), value)
+			return 0, NewErrorOverflow(uint(0), value)
 		}
 		return uint(value), nil
 	case int64:
 		if value < 0 {
-			return 0, errors.NewOverflow(uint(0), value)
+			return 0, NewErrorOverflow(uint(0), value)
 		}
 		return uint(value), nil
 	case uint:
@@ -44,9 +43,9 @@ func ToUint(from any, forceFloat bool) (uint, error) {
 	case uint64:
 		return uint(value), nil
 	case float32:
-		return ToUintFromFloat(value, forceFloat)
+		return ToUintFromFloat(value, allowFractionalFloat)
 	case float64:
-		return ToUintFromFloat(value, forceFloat)
+		return ToUintFromFloat(value, allowFractionalFloat)
 	default:
 		return 0, errors2.NewTypeFromValue(uint(0), from, nil)
 	}

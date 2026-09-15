@@ -4,7 +4,6 @@ import (
 	"math"
 
 	errors2 "github.com/aeralia/errors/errors"
-	"github.com/aeralia/number/errors"
 )
 
 func ToFloat32(from any) (float32, error) {
@@ -35,10 +34,10 @@ func ToFloat32(from any) (float32, error) {
 	case float64:
 		// Check if float64 is within float32 range
 		if value > math.MaxFloat32 {
-			return 0, errors.NewOverflow(float32(0), value)
+			return 0, NewErrorOverflow(float32(0), value)
 		}
 		if value < -math.MaxFloat32 {
-			return 0, errors.NewUnderflow(float32(0), value)
+			return 0, NewErrorUnderflow(float32(0), value)
 		}
 		return float32(value), nil
 	default:

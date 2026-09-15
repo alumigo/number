@@ -2,27 +2,25 @@ package number
 
 import (
 	"math"
-
-	"github.com/aeralia/number/errors"
 )
 
-func ToInt8FromFloat[From Float](value From, forceFloat bool) (int8, error) {
+func ToInt8FromFloat[From Float](value From, allowFractionalFloat bool) (int8, error) {
 
 	// Check if float is within int8 range
 	if value > math.MaxInt8 {
-		return 0, errors.NewOverflow(int8(0), value)
+		return 0, NewErrorOverflow(int8(0), value)
 	}
 	if value < math.MinInt8 {
-		return 0, errors.NewUnderflow(int8(0), value)
+		return 0, NewErrorUnderflow(int8(0), value)
 	}
 
-	if forceFloat {
+	if allowFractionalFloat {
 		return int8(value), nil
 	}
 
 	result := int8(value)
 	if From(result) != value {
-		return 0, errors.NewFractionalFloat(result, value)
+		return 0, NewErrorFractionalFloat(result, value)
 	}
 
 	return result, nil

@@ -4,7 +4,6 @@ import (
 	"math"
 	"testing"
 
-	"github.com/aeralia/number/errors"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -269,7 +268,7 @@ func TestToFloat32(t *testing.T) {
 				return ToFloat32(float64(math.Inf(1)))
 			},
 			expectValue: float32(0),
-			expectError: errors.NewOverflow(float32(0), float64(math.Inf(1))),
+			expectError: NewErrorOverflow(float32(0), float64(math.Inf(1))),
 		},
 		{
 			name: "from float64 negative infinity",
@@ -277,7 +276,7 @@ func TestToFloat32(t *testing.T) {
 				return ToFloat32(float64(math.Inf(-1)))
 			},
 			expectValue: 0,
-			expectError: errors.NewUnderflow(float32(0), float64(math.Inf(-1))),
+			expectError: NewErrorUnderflow(float32(0), float64(math.Inf(-1))),
 		},
 
 		// fractional values
@@ -305,7 +304,7 @@ func TestToFloat32(t *testing.T) {
 				return ToFloat32(float64(math.MaxFloat64))
 			},
 			expectValue: float32(0),
-			expectError: errors.NewOverflow(float32(0), float64(math.MaxFloat64)),
+			expectError: NewErrorOverflow(float32(0), float64(math.MaxFloat64)),
 		},
 		{
 			name: "from float64 exceeds negative max float32",
@@ -313,7 +312,7 @@ func TestToFloat32(t *testing.T) {
 				return ToFloat32(float64(-math.MaxFloat64))
 			},
 			expectValue: float32(0),
-			expectError: errors.NewUnderflow(float32(0), float64(-math.MaxFloat64)),
+			expectError: NewErrorUnderflow(float32(0), float64(-math.MaxFloat64)),
 		},
 		{
 			name: "from float64 slightly over max float32",
@@ -321,7 +320,7 @@ func TestToFloat32(t *testing.T) {
 				return ToFloat32(float64(math.MaxFloat32) * 2)
 			},
 			expectValue: float32(0),
-			expectError: errors.NewOverflow(float32(0), float64(math.MaxFloat32)*2),
+			expectError: NewErrorOverflow(float32(0), float64(math.MaxFloat32)*2),
 		},
 		{
 			name: "from float64 slightly under negative max float32",
@@ -329,7 +328,7 @@ func TestToFloat32(t *testing.T) {
 				return ToFloat32(float64(-math.MaxFloat32) * 2)
 			},
 			expectValue: 0,
-			expectError: errors.NewUnderflow(float32(0), float64(-math.MaxFloat32)*2),
+			expectError: NewErrorUnderflow(float32(0), float64(-math.MaxFloat32)*2),
 		},
 	}
 
@@ -339,13 +338,6 @@ func TestToFloat32(t *testing.T) {
 			result, err := tc.resultFn()
 			assert.Equal(t, tc.expectError, err)
 			assert.Equal(t, tc.expectValue, result)
-			//if tc.expectError != nil {
-			//	assert.Error(t, err)
-			//	assert.Equal(t, tc.expectValue, result)
-			//} else {
-			//	assert.Equal(t, tc.expectError, err)
-			//	assert.InDelta(t, tc.expectValue, result, 0.00001)
-			//}
 
 		})
 	}

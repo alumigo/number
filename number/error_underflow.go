@@ -1,26 +1,26 @@
-package errors
+package number
 
 import (
 	"fmt"
 )
 
-type Underflow struct {
+type ErrorUnderflow struct {
 	target any
 	given  any
 }
 
-func NewUnderflow[Target number, Value number](
+func NewErrorUnderflow[Target Number, Value Number](
 	value Target,
 	given Value,
 ) error {
 
-	return &Underflow{
+	return &ErrorUnderflow{
 		target: value,
 		given:  given,
 	}
 }
 
-func (e *Underflow) Error() string {
+func (e *ErrorUnderflow) Error() string {
 
 	return fmt.Sprintf(
 		"underflow: value %v is below minimum for target type %T",
@@ -29,10 +29,10 @@ func (e *Underflow) Error() string {
 	)
 }
 
-func (e *Underflow) Given() any {
+func (e *ErrorUnderflow) Given() any {
 	return e.given
 }
 
-func (e *Underflow) Target() any {
+func (e *ErrorUnderflow) Target() any {
 	return e.target
 }
