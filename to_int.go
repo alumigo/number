@@ -52,7 +52,7 @@ func ToInt(from any, allowFractionalFloat bool) (int, error) {
 		return ToIntFromFloat(value, allowFractionalFloat)
 
 	default:
-		return 0, errors2.NewTypeFromValue(0, from, nil)
+		return 0, errors2.NewTypeFromValue(0, from)
 	}
 
 }

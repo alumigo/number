@@ -73,7 +73,7 @@ func ToInt8(from any, allowFractionalFloat bool) (int8, error) {
 	case float64:
 		return ToInt8FromFloat(value, allowFractionalFloat)
 	default:
-		return 0, errors2.NewTypeFromValue(int8(0), from, nil)
+		return 0, errors2.NewTypeFromValue(int8(0), from)
 	}
 
 }

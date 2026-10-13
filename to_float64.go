@@ -32,7 +32,7 @@ func ToFloat64(from any) (float64, error) {
 	case float64:
 		return value, nil
 	default:
-		return 0, errors2.NewTypeFromValue(float64(0), from, nil)
+		return 0, errors2.NewTypeFromValue(float64(0), from)
 	}
 
 }

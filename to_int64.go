@@ -40,7 +40,7 @@ func ToInt64(from any, allowFractionalFloat bool) (int64, error) {
 	case float64:
 		return ToInt64FromFloat(value, allowFractionalFloat)
 	default:
-		return 0, errors2.NewTypeFromValue(int64(0), from, nil)
+		return 0, errors2.NewTypeFromValue(int64(0), from)
 	}
 
 }

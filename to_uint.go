@@ -47,7 +47,7 @@ func ToUint(from any, allowFractionalFloat bool) (uint, error) {
 	case float64:
 		return ToUintFromFloat(value, allowFractionalFloat)
 	default:
-		return 0, errors2.NewTypeFromValue(uint(0), from, nil)
+		return 0, errors2.NewTypeFromValue(uint(0), from)
 	}
 
 }

@@ -48,7 +48,7 @@ func ToUint64(from any, allowFractionalFloat bool) (uint64, error) {
 		return ToUint64FromFloat(value, allowFractionalFloat)
 	default:
 
-		return 0, errors2.NewTypeFromValue(uint64(0), from, nil)
+		return 0, errors2.NewTypeFromValue(uint64(0), from)
 	}
 
 }

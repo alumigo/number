@@ -41,7 +41,7 @@ func ToFloat32(from any) (float32, error) {
 		}
 		return float32(value), nil
 	default:
-		return 0, errors2.NewTypeFromValue(float32(0), from, nil)
+		return 0, errors2.NewTypeFromValue(float32(0), from)
 	}
 
 }

@@ -64,7 +64,7 @@ func ToInt16(from any, allowFractionalFloat bool) (int16, error) {
 	case float64:
 		return ToInt16FromFloat(value, allowFractionalFloat)
 	default:
-		return 0, errors2.NewTypeFromValue(int16(0), from, nil)
+		return 0, errors2.NewTypeFromValue(int16(0), from)
 	}
 
 }

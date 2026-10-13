@@ -57,7 +57,7 @@ func ToNumberFactory[Num Number](allowFractionalFloat bool) func(any) (Num, erro
 
 	default:
 		return func(a any) (num Num, _ error) {
-			return num, errors.NewTypeFromValue(0, num, nil)
+			return num, errors.NewTypeFromValue(0, num)
 		}
 	}
 
